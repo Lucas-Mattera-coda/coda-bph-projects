@@ -5,7 +5,6 @@ require_once "inc/database.inc.php";
 require_once "inc/utils.inc.php";
 require_once "inc/components.inc.php";
 
-
 $db = null;
 try {
     $db = new DatabaseManager(
@@ -17,33 +16,61 @@ try {
     handleError("Impossible de se connecter à la base de données.");
 }
 
+// artist ID
+$artistId = validateIntInput($_GET["id"]);
+
+if (true === is_null($artistId)) {
+    handleError("ID d'artiste invalide ou mal formatté passé en paramètre.");
+}
+
+// récupération de l'artiste
 $artists = [];
 try {
     $artists = $db->executeQuery(<<<SQL
         SELECT *
         FROM artist
-    SQL);
+        WHERE id = :id
+        SQL, ['id' => $artistId]);
 } catch (PDOException $e) {
-    handleError("Erreur lors de la récupération des artistes.");
+    handleError("Impossible de lire l'artiste");
 }
 
-$artistList = "";
-foreach ($artists as $artist) {
-    $artistList .= renderArtistCard($artist);
+if (1 !== count($artists)) {
+    handleError('Artiste non trouvé');
+}
+
+$artist = $artists[0];
+
+// récupération des 5 titres les mieux notés, avec la cover de leur album
+$songs = [];
+try {
+    $songs = $db->executeQuery(<<<SQL
+        SELECT song.id, song.name, song.duration, song.note, album.cover
+        FROM song
+        INNER JOIN album ON album.id = song.album_id
+        WHERE song.artist_id = :id
+        ORDER BY song.note DESC
+        LIMIT 5
+        SQL, ['id' => $artistId]);
+} catch (PDOException $e) {
+    handleError("Impossible de lire les titres de l'artiste");
+}
+
+// récupération des albums de l'artiste
+$albums = [];
+try {
+    $albums = $db->executeQuery(<<<SQL
+        SELECT id, name, cover, release_date
+        FROM album
+        WHERE artist_id = :id
+        ORDER BY release_date DESC
+        SQL, ['id' => $artistId]);
+} catch (PDOException $e) {
+    handleError("Impossible de lire les albums de l'artiste");
 }
 
 $html =<<<HTML
-<div class="container-fluid p-2">
-    <main class="bg-body rounded-3 min-vh-100 p-3 p-md-4">
-        <h1 class="fs-2 fw-bold mb-4">
-            Artistes
-        </h1>
-
-        <ul class="list-unstyled row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xxl-6 g-3">
-            $artistList
-        </ul>
-    </main>
-</div>
+    
 HTML;
 
 echo new HTMLPage("Lowify - Artistes")
@@ -54,3 +81,4 @@ echo new HTMLPage("Lowify - Artistes")
     ->setupNavigationTransition()
     ->addContent($html)
     ->render();
+
