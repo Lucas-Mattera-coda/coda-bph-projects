@@ -69,11 +69,53 @@ try {
     handleError("Impossible de lire les albums de l'artiste");
 }
 
+// génération du HTML des top titres
+$songList = "";
+foreach ($songs as $index => $song) {
+    $songList .= renderSongRow($song, $index + 1);
+}
+
+// génération du HTML des albums
+$albumList = "";
+foreach ($albums as $album) {
+    $albumList .= renderAlbumCard($album);
+}
+
+$artistHeader = renderArtistHeader($artist);
+$biography = htmlspecialchars($artist["biography"] ?? "");
+
 $html =<<<HTML
-    
+<div class="container-fluid p-2">
+    <main class="bg-body rounded-3 min-vh-100 overflow-hidden">
+        $artistHeader
+
+        <div class="p-3 p-md-4">
+            <section class="mb-5">
+                <h2 class="fs-4 fw-bold mb-3">Populaires</h2>
+                <table class="table table-hover table-borderless align-middle mb-0">
+                    <tbody>
+                        $songList
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="mb-5">
+                <h2 class="fs-4 fw-bold mb-3">Discographie</h2>
+                <ul class="list-unstyled row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xxl-6 g-3">
+                    $albumList
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="fs-4 fw-bold mb-3">À propos</h2>
+                <p class="text-body-secondary col-lg-8">$biography</p>
+            </section>
+        </div>
+    </main>
+</div>
 HTML;
 
-echo new HTMLPage("Lowify - Artistes")
+echo new HTMLPage("Lowify - " . $artist["name"])
     ->setupBootstrap([
         "data-bs-theme" => "dark",
         "class" => "bg-black",
@@ -81,4 +123,3 @@ echo new HTMLPage("Lowify - Artistes")
     ->setupNavigationTransition()
     ->addContent($html)
     ->render();
-

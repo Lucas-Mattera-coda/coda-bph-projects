@@ -5,18 +5,52 @@ function handleError(string $message): void {
     exit;
 }
 
-function validateIntInput(mixed $input):null|int {
-    
-    //on nettoie l'input
+function validateIntInput(mixed $input): null|int {
+    // on nettoie l'input
     $sanitized = htmlspecialchars($input ?? "");
 
-    //on valide que c'est un entier
-    $ValidatedInt = filter_var($sanitized, FILTER_VALIDATE_INT);
+    // on valide que c'est un entier
+    $validatedInt = filter_var($sanitized, FILTER_VALIDATE_INT);
 
-    //si la validation passe, on renvoie l'entier, sinon null
-    return $validateInt === false ?
+    // si la validation passe, on renvoie l'entier, sinon null
+    return $validatedInt !== false ?
         (int) $validatedInt :
         null ;
 }
 
+function formatListeners(int $count): string
+{
+    // arrondi d'abord : 999 999 auditeurs s'affichent « 1M », pas « 1000k »
+    $thousands = round($count / 1000, 1);
+    if ($thousands >= 1000) {
+        return round($count / 1000000, 1) . 'M';
+    }
+    if ($count >= 1000) {
+        return $thousands . 'k';
+    }
+    return (string) $count;
+}
 
+function viewFormat(int $view): string {
+    $view = $view."";
+    $formatted = "";
+
+    $size = strlen($view);
+
+    if ($size >= 4 && $size < 6) {
+        $formatted = round($view/1000, 1)."k";
+    } else if ($size >= 6) {
+        $formatted = round($view/1000000, 1)."m";
+    } else {
+        $formatted = $view;
+    }
+
+    return $formatted;
+}
+
+function formatDuration(int $seconds): string
+{
+    $minutes = intdiv($seconds, 60);
+    $rest = $seconds % 60;
+    return sprintf('%02d:%02d', $minutes, $rest);
+}
