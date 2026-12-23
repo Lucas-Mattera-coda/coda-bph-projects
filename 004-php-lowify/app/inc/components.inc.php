@@ -1,6 +1,6 @@
 <?php
 
-function renderArtistCard(array $artistData): string {
+function renderArtistCard(array $artistData, $artistLink): string {
     $name = htmlspecialchars($artistData["name"]);
     $cover = htmlspecialchars($artistData["cover"]);
 
@@ -11,7 +11,7 @@ function renderArtistCard(array $artistData): string {
                     <img src="$cover" alt="$name" class="rounded-circle object-fit-cover shadow" loading="lazy" />
                 </div>
                 <div class="card-body p-0">
-                    <div class="fw-bold text-truncate">$name</div>
+                    <div class="fw-bold text-truncate">$artistLink</div>
                     <div class="small text-body-secondary">Artiste</div>
                 </div>
             </div>
