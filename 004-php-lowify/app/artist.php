@@ -75,6 +75,21 @@ foreach ($songs as $index => $song) {
     $songList .= renderSongRow($song, $index + 1);
 }
 
+//Récupération et vérification de l'id de l'artiste
+if (isset($_GET["id"])){    //Vérifie que le paramètre existe
+    $artistId = validateIntInput($_GET["id"]);  //Vérifie que la valeur est bien un entier valide
+
+    if ($artistId != null){}
+    else {
+        header("Location: error.php?message=Identifiant invalide");
+        exit;
+    }
+
+} else {
+    header("Location: error.php?message=Identifiant invalide");    //Redirige vers la page error.php
+    exit;
+}
+
 // génération du HTML des albums
 $albumList = "";
 foreach ($albums as $album) {
