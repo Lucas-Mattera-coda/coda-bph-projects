@@ -17,7 +17,7 @@ try {
 }
 
 // artist ID
-$artistId = validateIntInput($_GET["id"]);
+$artistId = validateIntInput($_GET["id"] ?? null);       //?? null pour éviter un avertissement si le paramètre ID est absent
 
 if (true === is_null($artistId)) {
     handleError("ID d'artiste invalide ou mal formatté passé en paramètre.");
@@ -73,21 +73,6 @@ try {
 $songList = "";
 foreach ($songs as $index => $song) {
     $songList .= renderSongRow($song, $index + 1);
-}
-
-//Récupération et vérification de l'id de l'artiste
-if (isset($_GET["id"])){    //Vérifie que le paramètre existe
-    $artistId = validateIntInput($_GET["id"]);  //Vérifie que la valeur est bien un entier valide
-
-    if ($artistId != null){}
-    else {
-        header("Location: error.php?message=Identifiant invalide");
-        exit;
-    }
-
-} else {
-    header("Location: error.php?message=Identifiant invalide");    //Redirige vers la page error.php
-    exit;
 }
 
 // génération du HTML des albums
