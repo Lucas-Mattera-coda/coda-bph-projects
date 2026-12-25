@@ -27,10 +27,18 @@ if (true === is_null($albumId)) {
 $albums = [];
 try {
     $albums = $db->executeQuery(<<<SQL
-        SELECT id, name, cover, release_date, artist_id
-        FROM album
-        WHERE id = :id
-        SQL, ['id' => $albumId]);
+    SELECT
+        album.id,
+        album.name,
+        album.cover,
+        album.release_date,
+        artist.id AS artist_id,
+        artist.name AS artist_name,
+        artist.biography AS artist_biography
+    FROM album
+    JOIN artist ON album.artist_id = artist.id
+    WHERE album.id = :id
+    SQL, ['id' => $albumId]);
 } catch (PDOException $e) {
     handleError("Impossible de lire l'album");
 }
@@ -40,31 +48,72 @@ if (1 !== count($albums)) {
 }
 
 $album = $albums[0];
-$artistId = $album ["artist_id"];
 
-// récupération de l'artiste
-$artists = [];
+// récupération du morceau
+$songs = [];
 try {
-    $artists = $db->executeQuery(<<<SQL
-        SELECT *
-        FROM artist
-        WHERE id = :id
-        SQL, ['id' => $artistId]);
+    $songs = $db->executeQuery(<<<SQL
+    SELECT *
+    FROM song
+    WHERE album_id = :id
+    ORDER BY id
+    SQL, ['id' => $albumId]);
 } catch (PDOException $e) {
-    handleError("Impossible de lire l'artiste");
+    handleError("Impossible de lire ce morceau");
 }
 
-if (1 !== count($artists)) {
-    handleError('Artiste non trouvé');
+if (count($songs) === 0) {
+    handleError("Aucun morceau trouvé pour cet album");
 }
 
-$artist = $artists[0];
+$songList = "";
+foreach ($songs as $index => $song) {
+    $song["cover"] = $album["cover"];
+    $songList .= renderSongRow($song, $index + 1);
+}
+
+$albumName = htmlspecialchars($album["name"], ENT_QUOTES, "UTF-8");
+$artistName = htmlspecialchars($album["artist_name"], ENT_QUOTES, "UTF-8");
+$albumCover = htmlspecialchars($album["cover"], ENT_QUOTES, "UTF-8");
+$year = substr($album["release_date"], 0, 4);
+$songsCount = count($songs) . " morceaux";
+
+$html =<<<HTML
+<div class="container-fluid p-2">
+    <main class="album-page rounded-3 p-3 p-md-4">
+
+        <header class="album-header">
+            <img src="$albumCover" alt="Pochette de l'album"
+                 class="album-cover" />
+
+            <div class="album-info">
+                <span class="album-label">ALBUM</span>
+                <h1>$albumName</h1>
+                <p class="album-artist">$artistName</p>
+                <p class="album-meta">$year · $songsCount</p>
+            </div>
+        </header>
+
+        <section class="album-tracks">
+            <h2>$albumName</h2>
+
+            <table class="table table-hover table-borderless align-middle">
+                <tbody>
+                    $songList
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+</div>
+HTML;
 
 echo new HTMLPage("Lowify - Album")
     ->setupBootstrap([
         "data-bs-theme" => "dark",
         "class" => "bg-black",
     ])
+    ->addStylesheet("css/style.css")
     ->setupNavigationTransition()
     ->addContent($html)
     ->render();

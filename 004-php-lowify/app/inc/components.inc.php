@@ -72,7 +72,7 @@ function renderSongRow(array $songData, int $position): string {
     HTML;
 }
 
-function renderAlbumCard(array $albumData): string {
+function renderAlbumCard(array $albumData, $albumLink): string {
     $name = htmlspecialchars($albumData["name"]);
     $cover = htmlspecialchars($albumData["cover"]);
     $year = null !== $albumData["release_date"]
@@ -86,7 +86,7 @@ function renderAlbumCard(array $albumData): string {
                     <img src="$cover" alt="$name" class="rounded-2 object-fit-cover shadow" loading="lazy" />
                 </div>
                 <div class="card-body p-0">
-                    <div class="fw-bold text-truncate text-capitalize">$name</div>
+                    <div class="fw-bold text-truncate text-capitalize">$albumLink</div>
                     <div class="small text-body-secondary">$year • Album</div>
                 </div>
             </div>

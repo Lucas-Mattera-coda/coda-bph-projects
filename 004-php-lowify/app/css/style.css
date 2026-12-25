@@ -1,0 +1,92 @@
+
+/* ===== PAGE ALBUM ===== */
+
+.album-page {
+    min-height: 100vh;
+    background: #202326;
+    color: #f1f3f5;
+}
+
+/* En-tête de l'album */
+
+.album-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 45px;
+}
+
+.album-cover {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+.album-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.album-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #a78bfa;
+}
+
+.album-info h1 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    margin: 0;
+}
+
+.album-artist {
+    font-size: 1.1rem;
+    margin: 0;
+    color: #d1d5db;
+}
+
+.album-meta {
+    color: #9299a3;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Liste des morceaux */
+
+.album-tracks h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.album-tracks .table {
+    color: #f1f3f5;
+}
+
+.album-tracks .table td {
+    padding: 12px;
+    border: none;
+}
+
+.album-tracks .table-hover tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Affichage mobile */
+
+@media (max-width: 600px) {
+    .album-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .album-cover {
+        width: 150px;
+        height: 150px;
+    }
+}

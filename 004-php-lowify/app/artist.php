@@ -78,7 +78,12 @@ foreach ($songs as $index => $song) {
 // génération du HTML des albums
 $albumList = "";
 foreach ($albums as $album) {
-    $albumList .= renderAlbumCard($album);
+
+    $albumName = htmlspecialchars($album["name"], ENT_QUOTES, "UTF-8");
+    $albumId = $album["id"];
+    $albumUrl = htmlspecialchars("album.php?id=" . $albumId, ENT_QUOTES, "UTF-8");
+    $albumLink = "<a href='$albumUrl'>$albumName</a>";
+    $albumList .= renderAlbumCard($album, $albumLink);
 }
 
 $artistHeader = renderArtistHeader($artist);
