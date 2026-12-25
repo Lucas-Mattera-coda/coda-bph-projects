@@ -2,28 +2,32 @@
 require_once "inc/page.inc.php";
 
 //Récupération et vérification du message d'erreur
-if (isset($_GET["message"])){
+
+if (isset($_GET["message"])) {
     $errorMessage = htmlspecialchars($_GET["message"], ENT_QUOTES, "UTF-8");
-    $html = <<<HTML
-    <main>
-        <h1>$errorMessage</h1>
-        <a href="artists.php">Revenir en arrière</a>
-    </main>
-    HTML;
 } else {
-    $html = <<<HTML
-    <main>
-        <h1>Oups, une erreur est survenue</h1>
-        <a href="artists.php">Revenir en arrière</a>
-    </main>
-    HTML;
+    $errorMessage = "Oups, une erreur est survenue";
 }
+
+$html =<<<HTML
+<main class="page-shell error-page">
+    <div class="error-content">
+        <h1 class="error-title">$errorMessage</h1>
+
+        <a href="artists.php" class="error-link">
+            Revenir en arrière
+        </a>
+    </div>
+</main>
+HTML;
+
 
 echo new HTMLPage("Lowify - Erreur")
     ->setupBootstrap([
         "data-bs-theme" => "dark",
-        "class" => "bg-black",
+        "class" => "app-body",
     ])
+    ->addStylesheet("css/style.css")
     ->setupNavigationTransition()
     ->addContent($html)
     ->render();

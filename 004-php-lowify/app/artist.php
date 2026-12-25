@@ -89,42 +89,46 @@ foreach ($albums as $album) {
 $artistHeader = renderArtistHeader($artist);
 $biography = htmlspecialchars($artist["biography"] ?? "");
 
+
 $html =<<<HTML
-<div class="container-fluid p-2">
-    <main class="bg-body rounded-3 min-vh-100 overflow-hidden">
-        $artistHeader
+<main class="page-shell artist-page">
+    $artistHeader
 
-        <div class="p-3 p-md-4">
-            <section class="mb-5">
-                <h2 class="fs-4 fw-bold mb-3">Populaires</h2>
-                <table class="table table-hover table-borderless align-middle mb-0">
-                    <tbody>
-                        $songList
-                    </tbody>
-                </table>
-            </section>
+    <div class="artist-content">
+        <section class="content-section">
+            <h2 class="section-title">Populaires</h2>
 
-            <section class="mb-5">
-                <h2 class="fs-4 fw-bold mb-3">Discographie</h2>
-                <ul class="list-unstyled row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xxl-6 g-3">
-                    $albumList
-                </ul>
-            </section>
+            <table class="song-table">
+                <tbody>
+                    $songList
+                </tbody>
+            </table>
+        </section>
 
-            <section>
-                <h2 class="fs-4 fw-bold mb-3">À propos</h2>
-                <p class="text-body-secondary col-lg-8">$biography</p>
-            </section>
-        </div>
-    </main>
-</div>
+        <section class="content-section">
+            <h2 class="section-title">Discographie</h2>
+
+            <ul class="album-grid">
+                $albumList
+            </ul>
+        </section>
+
+        <section class="content-section">
+            <h2 class="section-title">À propos</h2>
+
+            <p class="artist-biography">$biography</p>
+        </section>
+    </div>
+</main>
 HTML;
+
 
 echo new HTMLPage("Lowify - " . $artist["name"])
     ->setupBootstrap([
         "data-bs-theme" => "dark",
-        "class" => "bg-black",
+        "class" => "app-body",
     ])
+    ->addStylesheet("css/style.css")
     ->setupNavigationTransition()
     ->addContent($html)
     ->render();

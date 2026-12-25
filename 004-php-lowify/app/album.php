@@ -78,40 +78,40 @@ $albumCover = htmlspecialchars($album["cover"], ENT_QUOTES, "UTF-8");
 $year = substr($album["release_date"], 0, 4);
 $songsCount = count($songs) . " morceaux";
 
+
 $html =<<<HTML
-<div class="container-fluid p-2">
-    <main class="album-page rounded-3 p-3 p-md-4">
+<main class="page-shell album-page">
 
-        <header class="album-header">
-            <img src="$albumCover" alt="Pochette de l'album"
-                 class="album-cover" />
+    <header class="album-header">
+        <img src="$albumCover" alt="Pochette de l'album"
+             class="album-cover" />
 
-            <div class="album-info">
-                <span class="album-label">ALBUM</span>
-                <h1>$albumName</h1>
-                <p class="album-artist">$artistName</p>
-                <p class="album-meta">$year · $songsCount</p>
-            </div>
-        </header>
+        <div class="album-info">
+            <span class="album-label">ALBUM</span>
+            <h1 class="album-title">$albumName</h1>
+            <p class="album-artist">$artistName</p>
+            <p class="album-meta">$year · $songsCount</p>
+        </div>
+    </header>
 
-        <section class="album-tracks">
-            <h2>$albumName</h2>
+    <section class="album-tracks">
+        <h2 class="album-tracks-title">$albumName</h2>
 
-            <table class="table table-hover table-borderless align-middle">
-                <tbody>
-                    $songList
-                </tbody>
-            </table>
-        </section>
+        <table class="song-table">
+            <tbody>
+                $songList
+            </tbody>
+        </table>
+    </section>
 
-    </main>
-</div>
+</main>
 HTML;
+
 
 echo new HTMLPage("Lowify - Album")
     ->setupBootstrap([
         "data-bs-theme" => "dark",
-        "class" => "bg-black",
+        "class" => "app-body",
     ])
     ->addStylesheet("css/style.css")
     ->setupNavigationTransition()

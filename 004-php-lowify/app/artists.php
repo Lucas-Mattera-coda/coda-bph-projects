@@ -36,25 +36,24 @@ foreach ($artists as $artist) {
     $artistList .= renderArtistCard($artist, $artistLink);
 }
 
-$html =<<<HTML
-<div class="container-fluid p-2">
-    <main class="bg-body rounded-3 min-vh-100 p-3 p-md-4">
-        <h1 class="fs-2 fw-bold mb-4">
-            Artistes
-        </h1>
 
-        <ul class="list-unstyled row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xxl-6 g-3">
-            $artistList
-        </ul>
-    </main>
-</div>
+$html =<<<HTML
+<main class="page-shell artists-page">
+    <h1 class="page-title">Artistes</h1>
+
+    <ul class="artist-grid">
+        $artistList
+    </ul>
+</main>
 HTML;
+
 
 echo new HTMLPage("Lowify - Artistes")
     ->setupBootstrap([
         "data-bs-theme" => "dark",
-        "class" => "bg-black",
+        "class" => "app-body",
     ])
+    ->addStylesheet("css/style.css")
     ->setupNavigationTransition()
     ->addContent($html)
     ->render();
