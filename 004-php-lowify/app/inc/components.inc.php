@@ -6,15 +6,17 @@ function renderArtistCard(array $artistData, $artistLink): string {
 
     return <<<HTML
         <li>
+            <a href="$artistLink">
             <article class="artist-card">
                 <img src="$cover" alt="$name"
                      class="artist-card-image" loading="lazy" />
 
                 <div>
-                    <div class="artist-card-name">$artistLink</div>
+                    <div class="artist-card-name">$name</div>
                     <div class="artist-card-type">Artiste</div>
                 </div>
             </article>
+            </a>
         </li>
     HTML;
 }
@@ -90,15 +92,48 @@ function renderAlbumCard(array $albumData, $albumLink): string {
 
     return <<<HTML
         <li>
+            <a href="$albumLink">
             <article class="album-card">
                 <img src="$cover" alt="$name"
                      class="album-card-image" loading="lazy" />
 
                 <div>
-                    <div class="album-card-name">$albumLink</div>
+                    <div class="album-card-name">$name</div>
                     <div class="album-card-type">$year • Album</div>
                 </div>
             </article>
+            </a>
         </li>
+    HTML;
+}
+
+function renderAlbumHeader(array $albumData, string $songsCount): string {
+    $albumName = htmlspecialchars($albumData["name"], ENT_QUOTES, "UTF-8");
+    $artistName = htmlspecialchars($albumData["artist_name"], ENT_QUOTES, "UTF-8");
+    $cover = htmlspecialchars($albumData["cover"], ENT_QUOTES, "UTF-8");
+
+    $year = substr($albumData["release_date"], 0, 4);
+
+    return <<<HTML
+        <header class="album-header">
+
+            <a href="artist.php?id={$albumData["artist_id"]}"
+               class="artist-back-link">
+                ← $artistName
+            </a>
+
+            <div class="album-header-content">
+                <img src="$cover" alt="Pochette de $albumName"
+                     class="album-cover" />
+
+                <div class="album-info">
+                    <span class="album-label">ALBUM</span>
+                    <h1 class="album-title">$albumName</h1>
+                    <p class="album-artist">$artistName</p>
+                    <p class="album-meta">$year · $songsCount</p>
+                </div>
+            </div>
+
+        </header>
     HTML;
 }

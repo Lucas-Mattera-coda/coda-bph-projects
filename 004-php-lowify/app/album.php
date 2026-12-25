@@ -72,32 +72,19 @@ foreach ($songs as $index => $song) {
     $songList .= renderSongRow($song, $index + 1);
 }
 
-$albumName = htmlspecialchars($album["name"], ENT_QUOTES, "UTF-8");
-$artistName = htmlspecialchars($album["artist_name"], ENT_QUOTES, "UTF-8");
-$albumCover = htmlspecialchars($album["cover"], ENT_QUOTES, "UTF-8");
-$year = substr($album["release_date"], 0, 4);
 $songsCount = count($songs) . " morceaux";
+$albumHeader = renderAlbumHeader($album, $songsCount);
 
 
 $html =<<<HTML
 <main class="page-shell album-page">
 
     <header class="album-header">
-        <img src="$albumCover" alt="Pochette de l'album"
-             class="album-cover" />
-
-        <div class="album-info">
-            <span class="album-label">ALBUM</span>
-            <h1 class="album-title">$albumName</h1>
-            <p class="album-artist">$artistName</p>
-            <p class="album-meta">$year · $songsCount</p>
-        </div>
+        $albumHeader
     </header>
 
     <section class="album-tracks">
-        <h2 class="album-tracks-title">$albumName</h2>
-
-        <table class="song-table">
+            <table class="song-table">
             <tbody>
                 $songList
             </tbody>
