@@ -5,7 +5,6 @@ require_once "inc/database.inc.php";
 require_once "inc/utils.inc.php";
 require_once "inc/components.inc.php";
 
-
 $db = null;
 try {
     $db = new DatabaseManager(
@@ -96,6 +95,11 @@ $html =<<<HTML
     <a href="artists.php" class="artist-back-link">
         Découvrir des artistes
     </a>
+    <form action="search.php" method="GET">
+        <input type="search" name="query" id="searchBar" placeholder="Rechercher un artiste, un album ou un morceau...">
+    </form>
+
+
     <section class="content-section">
     <h1 class="page-title">Top sorties</h1>
 

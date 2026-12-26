@@ -108,9 +108,9 @@ function renderAlbumCard(array $albumData, $albumLink): string {
 }
 
 function renderAlbumHeader(array $albumData, string $songsCount): string {
-    $albumName = htmlspecialchars($albumData["name"], ENT_QUOTES, "UTF-8");
-    $artistName = htmlspecialchars($albumData["artist_name"], ENT_QUOTES, "UTF-8");
-    $cover = htmlspecialchars($albumData["cover"], ENT_QUOTES, "UTF-8");
+    $albumName = htmlspecialchars($albumData["name"]);
+    $artistName = htmlspecialchars($albumData["artist_name"]);
+    $cover = htmlspecialchars($albumData["cover"]);
 
     $year = substr($albumData["release_date"], 0, 4);
 

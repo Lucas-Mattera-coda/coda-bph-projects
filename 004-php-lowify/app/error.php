@@ -2,9 +2,8 @@
 require_once "inc/page.inc.php";
 
 //Récupération et vérification du message d'erreur
-
 if (isset($_GET["message"])) {
-    $errorMessage = htmlspecialchars($_GET["message"], ENT_QUOTES, "UTF-8");
+    $errorMessage = htmlspecialchars($_GET["message"]);
 } else {
     $errorMessage = "Oups, une erreur est survenue";
 }
