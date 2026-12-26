@@ -79,7 +79,6 @@ foreach ($songs as $index => $song) {
 $albumList = "";
 foreach ($albums as $album) {
 
-    $albumName = htmlspecialchars($album["name"], ENT_QUOTES, "UTF-8");
     $albumId = $album["id"];
     $albumLink = "album.php?id=" . $albumId;
     $albumList .= renderAlbumCard($album, $albumLink);

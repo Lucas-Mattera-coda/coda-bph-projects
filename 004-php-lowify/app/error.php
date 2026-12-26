@@ -14,8 +14,8 @@ $html =<<<HTML
     <div class="error-content">
         <h1 class="error-title">$errorMessage</h1>
 
-        <a href="artists.php" class="error-link">
-            Revenir en arrière
+        <a href="index.php" class="error-link">
+            ← Retourner à l'accueil
         </a>
     </div>
 </main>

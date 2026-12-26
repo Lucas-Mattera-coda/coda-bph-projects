@@ -29,7 +29,7 @@ try {
 
 $artistList = "";
 foreach ($artists as $artist) {
-    $artistName = htmlspecialchars($artist["name"], ENT_QUOTES, "UTF-8");
+
     $artistId = $artist["id"];
     $artistLink = "artist.php?id=" . $artistId;
     $artistList .= renderArtistCard($artist, $artistLink);
@@ -38,6 +38,9 @@ foreach ($artists as $artist) {
 
 $html =<<<HTML
 <main class="page-shell artists-page">
+    <a href="index.php" class="artist-back-link">
+        Accueil
+    </a>
     <h1 class="page-title">Artistes</h1>
 
     <ul class="artist-grid">
