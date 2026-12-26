@@ -25,35 +25,118 @@ if (isset($_GET["query"]) && trim($_GET["query"]) !== "") {
 
 $queryParam = "%" . $query . "%";
 
+//Recherche d'artistes
 $searchArtist = [];
 try {
     $searchArtist = $db->executeQuery(<<<SQL
-    SELECT *
+    SELECT artist.name, artist.cover, artist.id
     FROM artist
-    WHERE name LIKE :query
-    SQL, ['query' => $queryParam]);
+    WHERE MATCH(artist.name) AGAINST(:search IN NATURAL LANGUAGE MODE)
+        OR artist.name LIKE :like
+    SQL, ['search' => $query, 'like' => $queryParam]);
 } catch (PDOException $e) {
     handleError("Erreur lors de la recherche d'artiste");
 }
 
+//recherche d'albums
 $searchAlbum = [];
 try {
     $searchAlbum = $db->executeQuery(<<<SQL
-    SELECT *
+    SELECT album.id, album.artist_id, album.release_date, album.cover, album.name, artist.name
     FROM album
-    WHERE name LIKE :query
-    SQL, ['query' => $queryParam]);
+    JOIN artist ON album.artist_id = artist.id
+    WHERE MATCH(album.name) AGAINST(:search IN NATURAL LANGUAGE MODE)
+        OR album.name LIKE :like
+    SQL, ['search' => $query, 'like' => $queryParam]);
 } catch (PDOException $e) {
     handleError("Erreur lors de la recherche d'album");
 }
 
+//Recherche de morceaux
 $searchSong = [];
 try {
     $searchSong = $db->executeQuery(<<<SQL
-    SELECT *
+    SELECT artist.id, artist.name, song.id, song.name, album.id, album.name, song.duration, song.note
     FROM song
-    WHERE name LIKE :query
-    SQL, ['query' => $queryParam]);
+    JOIN artist ON song.artist_id = artist.id
+    JOIN album ON song.album_id = album.id
+    WHERE MATCH(song.name) AGAINST(:search IN NATURAL LANGUAGE MODE)
+        OR song.name LIKE :like
+    SQL, ['search' => $query, 'like' => $queryParam]);
 } catch (PDOException $e) {
     handleError("Erreur lors de la recherche de morceau");
 }
+
+$foundArtist = "";
+if (count($searchArtist) === 0){
+    $foundArtist = ("Aucun artiste trouvé");
+} else foreach ($searchArtist as $artist) {
+
+    $artistId = $artist["id"];
+    $artistLink = "artist.php?id=" . $artistId;
+    $foundArtist .= renderArtistCard($artist, $artistLink);
+}
+
+$foundAlbum = "";
+if(count($searchAlbum) === 0) {
+    $foundAlbum = ("Aucun album trouvé");
+} else foreach ($searchAlbum as $album) {
+
+    $albumId = $album["id"];
+    $albumLink = "album.php?id=" . $albumId;
+    $foundAlbum .= renderAlbumCard($album, $albumLink);
+}
+
+$foundSong = "";
+if (count($searchSong) === 0) {
+    $foundSong = ("Aucune musique trouvée");
+}else foreach ($searchSong as $index => $song) {
+    $song["cover"] = $album["cover"];
+    $foundSong .= renderSongRow($song, $index + 1);
+}
+
+$html =<<<HTML
+<main class="page-shell artist-page">
+    <a href="index.php" class="artist-back-link">
+        Accueil
+    </a>
+    <form action="search.php" method="GET">
+        <input type="search" name="query" id="searchBar" placeholder="Rechercher un artiste, un album ou un morceau...">
+    </form>
+
+    <section class="content-section">
+    <h1 class="page-title">Artistes trouvé</h1>
+
+    <ul class="album-grid">
+        $foundArtist
+    </ul>
+    </section>
+
+    <section class="content-section">
+    <h1 class="page-title">Albums trouvé</h1>
+
+    <ul class="artist-grid">
+        $foundAlbum
+    </ul>
+    </section>
+
+    <section class="album-tracks">
+        <h1 class="page-title">Musique trouvée</h1>
+        <table class="song-table">
+            <tbody>
+                $foundSong
+            </tbody>
+        </table>
+    </section>
+</main>
+HTML;
+
+echo new HTMLPage("Lowify - Rechercher")
+    ->setupBootstrap([
+        "data-bs-theme" => "dark",
+        "class" => "app-body",
+    ])
+    ->addStylesheet("css/style.css")
+    ->setupNavigationTransition()
+    ->addContent($html)
+    ->render();
