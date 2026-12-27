@@ -137,3 +137,23 @@ function renderAlbumHeader(array $albumData, string $songsCount): string {
         </header>
     HTML;
 }
+
+function renderNavigation(): string {
+    return <<<HTML
+        <nav class="app-navbar">
+            <a href="index.php" class="navbar-brand">
+                LOW<span>IFY</span>
+            </a>
+
+            <div class="navbar-links">
+                <a href="index.php" class="navbar-link">
+                    Accueil
+                </a>
+
+                <a href="artists.php" class="navbar-link">
+                    Artistes
+                </a>
+            </div>
+        </nav>
+    HTML;
+}

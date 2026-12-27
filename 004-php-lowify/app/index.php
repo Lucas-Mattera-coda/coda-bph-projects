@@ -92,13 +92,9 @@ foreach ($topAlbums as $album) {
 
 $html =<<<HTML
 <main class="page-shell artist-page">
-    <a href="artists.php" class="artist-back-link">
-        Découvrir des artistes
-    </a>
-    <form action="search.php" method="GET">
-        <input type="search" name="query" id="searchBar" placeholder="Rechercher un artiste, un album ou un morceau...">
+    <form action="search.php" method="GET" class="search-form">
+        <input type="search" name="query" placeholder="Rechercher un artiste, un album ou un morceau..." class="search-input">
     </form>
-
 
     <section class="content-section">
     <h1 class="page-title">Top sorties</h1>
@@ -126,6 +122,7 @@ $html =<<<HTML
 </main>
 HTML;
 
+$html = renderNavigation() . $html;
 
 echo new HTMLPage("Lowify - Accueil")
     ->setupBootstrap([

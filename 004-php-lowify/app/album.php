@@ -93,7 +93,7 @@ $html =<<<HTML
 
 </main>
 HTML;
-
+$html = renderNavigation() . $html;
 
 echo new HTMLPage("Lowify - Album")
     ->setupBootstrap([

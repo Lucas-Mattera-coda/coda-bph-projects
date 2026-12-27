@@ -38,9 +38,6 @@ foreach ($artists as $artist) {
 
 $html =<<<HTML
 <main class="page-shell artists-page">
-    <a href="index.php" class="artist-back-link">
-        Accueil
-    </a>
     <h1 class="page-title">Artistes</h1>
 
     <ul class="artist-grid">
@@ -49,6 +46,7 @@ $html =<<<HTML
 </main>
 HTML;
 
+$html = renderNavigation() . $html;
 
 echo new HTMLPage("Lowify - Artistes")
     ->setupBootstrap([

@@ -100,8 +100,8 @@ $html =<<<HTML
     <a href="index.php" class="artist-back-link">
         Accueil
     </a>
-    <form action="search.php" method="GET">
-        <input type="search" name="query" id="searchBar" placeholder="Rechercher un artiste, un album ou un morceau...">
+    <form action="search.php" method="GET" class="search-form">
+        <input type="search" name="query" placeholder="Rechercher un artiste, un album ou un morceau..." class="search-input">
     </form>
 
     <section class="content-section">
@@ -130,6 +130,8 @@ $html =<<<HTML
     </section>
 </main>
 HTML;
+
+$html = renderNavigation() . $html;
 
 echo new HTMLPage("Lowify - Rechercher")
     ->setupBootstrap([

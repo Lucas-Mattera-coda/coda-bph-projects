@@ -20,6 +20,7 @@ $html =<<<HTML
 </main>
 HTML;
 
+$html = renderNavigation() . $html;
 
 echo new HTMLPage("Lowify - Erreur")
     ->setupBootstrap([

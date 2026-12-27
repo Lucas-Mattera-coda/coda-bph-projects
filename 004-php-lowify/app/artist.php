@@ -120,6 +120,7 @@ $html =<<<HTML
 </main>
 HTML;
 
+$html = renderNavigation() . $html;
 
 echo new HTMLPage("Lowify - " . $artist["name"])
     ->setupBootstrap([
