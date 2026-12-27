@@ -69,7 +69,7 @@ try {
 
 $foundArtist = "";
 if (count($searchArtist) === 0){
-    $foundArtist = ("Aucun artiste trouvé");
+    $foundArtist = ("Aucun artiste trouvé pour '$query'");
 } else foreach ($searchArtist as $artist) {
 
     $artistId = $artist["id"];
@@ -79,7 +79,7 @@ if (count($searchArtist) === 0){
 
 $foundAlbum = "";
 if(count($searchAlbum) === 0) {
-    $foundAlbum = ("Aucun album trouvé");
+    $foundAlbum = ("Aucun album trouvé pour '$query'");
 } else foreach ($searchAlbum as $album) {
 
     $albumId = $album["id"];
@@ -89,7 +89,7 @@ if(count($searchAlbum) === 0) {
 
 $foundSong = "";
 if (count($searchSong) === 0) {
-    $foundSong = ("Aucune musique trouvée");
+    $foundSong = ("Aucune musique trouvée pour '$query'");
 }else foreach ($searchSong as $index => $song) {
     $song["cover"] = $album["cover"];
     $foundSong .= renderSongRow($song, $index + 1);
