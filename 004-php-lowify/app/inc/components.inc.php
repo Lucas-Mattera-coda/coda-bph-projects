@@ -156,3 +156,66 @@ function renderNavigation(): string {
         </nav>
     HTML;
 }
+
+function renderSearchSongRow(array $songData, int $position): string {
+    $name = htmlspecialchars($songData["song_name"]);
+    $cover = htmlspecialchars($songData["cover"]);
+    $duration = formatDuration((int) $songData["duration"]);
+    $note = (float) $songData["note"];
+    $artistName = htmlspecialchars($songData["artist_name"]);
+    $albumName = htmlspecialchars($songData["album_name"]);
+
+
+    return <<<HTML
+        <tr class="song-row search-song-row">
+            <td class="song-position">$position</td>
+
+            <td>
+                <div class="song-main search-song-main">
+                    <img src="$cover" alt="$name"
+                         class="song-cover" loading="lazy" />
+
+                    <div class="search-song-info">
+                        <span class="song-name">$name</span>
+
+                        <div class="search-song-meta">
+                            <span class="search-song-artist">$artistName</span>
+                            <span class="search-song-separator">•</span>
+                            <span class="search-song-album">$albumName</span>
+                        </div>
+                    </div>
+                </div>
+            </td>
+
+            <td class="song-rating">★ $note</td>
+            <td class="song-duration">$duration</td>
+        </tr>
+    HTML;
+
+}
+
+function renderSearchAlbumCard(array $albumData, $albumLink): string {
+    $albumName = htmlspecialchars($albumData["album_name"]);
+    $cover = htmlspecialchars($albumData["cover"]);
+    $artistName = htmlspecialchars($albumData["artist_name"]);
+    $year = null !== $albumData["release_date"]
+        ? date("Y", strtotime($albumData["release_date"]))
+        : "—";
+
+    return <<<HTML
+        <li>
+            <a href="$albumLink">
+            <article class="album-card">
+                <img src="$cover" alt="$albumName"
+                     class="album-card-image" loading="lazy" />
+
+                <div>
+                    <div class="album-card-name">$albumName</div>
+                    <div class="album-card-type">$year • Album</div>
+                    <div class="album-card-artist">$artistName</div>
+                </div>
+            </article>
+            </a>
+        </li>
+    HTML;
+}

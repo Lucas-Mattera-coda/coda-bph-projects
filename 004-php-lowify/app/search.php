@@ -42,7 +42,9 @@ try {
 $searchAlbum = [];
 try {
     $searchAlbum = $db->executeQuery(<<<SQL
-    SELECT album.id, album.artist_id, album.release_date, album.cover, album.name, artist.name
+    SELECT album.id, album.artist_id, album.release_date, album.cover,
+        album.name AS album_name,
+        artist.name AS artist_name
     FROM album
     JOIN artist ON album.artist_id = artist.id
     WHERE MATCH(album.name) AGAINST(:search IN NATURAL LANGUAGE MODE)
@@ -56,7 +58,15 @@ try {
 $searchSong = [];
 try {
     $searchSong = $db->executeQuery(<<<SQL
-    SELECT artist.id, artist.name, song.id, song.name, album.id, album.name, song.duration, song.note
+    SELECT
+        artist.name AS artist_name,
+        album.id AS album_id,
+        album.name AS album_name,
+        album.cover AS cover,
+        song.duration,
+        song.note,
+        song.id AS song_id,
+        song.name AS song_name
     FROM song
     JOIN artist ON song.artist_id = artist.id
     JOIN album ON song.album_id = album.id
@@ -84,16 +94,17 @@ if(count($searchAlbum) === 0) {
 
     $albumId = $album["id"];
     $albumLink = "album.php?id=" . $albumId;
-    $foundAlbum .= renderAlbumCard($album, $albumLink);
+    $foundAlbum .= renderSearchAlbumCard($album, $albumLink);
 }
 
 $foundSong = "";
 if (count($searchSong) === 0) {
     $foundSong = ("Aucune musique trouvée");
 }else foreach ($searchSong as $index => $song) {
-    $song["cover"] = $album["cover"];
-    $foundSong .= renderSongRow($song, $index + 1);
+    $foundSong .= renderSearchSongRow($song, $index + 1);
 }
+
+$queryDisplay = htmlspecialchars($query, ENT_QUOTES, "UTF-8");
 
 $html =<<<HTML
 <main class="page-shell artist-page">
@@ -110,7 +121,7 @@ $html =<<<HTML
     </form>
 
     <section class="content-section">
-    <h1 class="page-title">Résultat trouvé, pour "$query"</h1>
+    <h1 class="page-title">Résultat trouvé, pour "$queryDisplay"</h1>
     </section>
 
     <section class="content-section">

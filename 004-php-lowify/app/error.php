@@ -1,5 +1,6 @@
 <?php
 require_once "inc/page.inc.php";
+require_once "inc/components.inc.php";
 
 //Récupération et vérification du message d'erreur
 if (isset($_GET["message"])) {

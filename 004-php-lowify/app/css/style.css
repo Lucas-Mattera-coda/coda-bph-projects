@@ -137,6 +137,16 @@ a:hover {
     font-size: 0.85rem;
 }
 
+/* Artiste dans les cartes d'albums de recherche */
+.album-card-artist {
+    margin-top: 6px;
+    overflow: hidden;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 /* ========================================
    PAGE ARTISTE
    ======================================== */
@@ -657,5 +667,271 @@ a:hover {
     .artist-card,
     .album-card {
         padding: 9px;
+    }
+}
+
+
+/* ========================================
+   RÉSULTATS DE RECHERCHE - MORCEAUX
+   ======================================== */
+
+.search-song-row td {
+    padding: 14px 12px;
+}
+
+.search-song-main {
+    gap: 16px;
+}
+
+.search-song-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    gap: 5px;
+}
+
+.search-song-info .song-name {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.search-song-meta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+}
+
+.search-song-artist,
+.search-song-album {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.search-song-separator {
+    flex-shrink: 0;
+    color: var(--color-primary);
+}
+
+.search-song-row .song-rating {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.search-song-row .song-duration {
+    min-width: 65px;
+}
+
+/* Adaptation mobile */
+@media (max-width: 700px) {
+    .search-song-row td {
+        padding: 10px 5px;
+    }
+
+    .search-song-main {
+        gap: 10px;
+    }
+
+    .search-song-meta {
+        font-size: 0.75rem;
+    }
+}
+
+
+/* ========================================
+   RECHERCHE - VERSION MOBILE
+   ======================================== */
+
+@media (max-width: 700px) {
+
+    .search-song-row td {
+        padding: 10px 4px;
+    }
+
+    /* Numéro du morceau */
+    .search-song-row .song-position {
+        width: 25px;
+        font-size: 0.8rem;
+    }
+
+    /* Pochette et informations */
+    .search-song-main {
+        gap: 9px;
+    }
+
+    .search-song-main .song-cover {
+        width: 40px;
+        height: 40px;
+    }
+
+    .search-song-info {
+        gap: 4px;
+    }
+
+    .search-song-info .song-name {
+        font-size: 0.85rem;
+    }
+
+    .search-song-meta {
+        gap: 4px;
+        font-size: 0.72rem;
+    }
+
+    /* Note masquée pour gagner de la place */
+    .search-song-row .song-rating {
+        display: none;
+    }
+
+    /* Durée */
+    .search-song-row .song-duration {
+        min-width: 48px;
+        padding-left: 4px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Très petits écrans */
+@media (max-width: 380px) {
+
+    .search-song-main .song-cover {
+        width: 34px;
+        height: 34px;
+    }
+
+    .search-song-info .song-name {
+        font-size: 0.78rem;
+    }
+
+    .search-song-meta {
+        font-size: 0.68rem;
+    }
+
+    .search-song-row .song-duration {
+        font-size: 0.75rem;
+    }
+}
+
+
+/* Correction du débordement des morceaux sur mobile */
+
+@media (max-width: 700px) {
+
+    .search-song-row {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .search-song-row td:nth-child(2) {
+        width: auto;
+        overflow: hidden;
+    }
+
+    .search-song-main {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .search-song-info {
+        flex: 1;
+        width: 0;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .search-song-info .song-name,
+    .search-song-artist,
+    .search-song-album {
+        display: block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .search-song-row .song-duration {
+        width: 52px;
+        white-space: nowrap;
+    }
+}
+
+
+/* ========================================
+   PAGE ALBUM - MORCEAUX SUR MOBILE
+   ======================================== */
+
+@media (max-width: 700px) {
+
+    .album-page .song-table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .album-page .song-row td {
+        padding: 10px 4px;
+    }
+
+    /* Numéro */
+    .album-page .song-position {
+        width: 28px;
+        font-size: 0.8rem;
+    }
+
+    /* Pochette et titre */
+    .album-page .song-main {
+        width: 100%;
+        min-width: 0;
+        gap: 9px;
+        overflow: hidden;
+    }
+
+    .album-page .song-cover {
+        width: 40px;
+        height: 40px;
+    }
+
+    .album-page .song-main .song-name {
+        display: block;
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        font-size: 0.85rem;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Note masquée */
+    .album-page .song-rating {
+        display: none;
+    }
+
+    /* Durée */
+    .album-page .song-duration {
+        width: 55px;
+        padding-left: 4px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Très petits écrans */
+@media (max-width: 380px) {
+
+    .album-page .song-cover {
+        width: 34px;
+        height: 34px;
+    }
+
+    .album-page .song-main .song-name {
+        font-size: 0.78rem;
+    }
+
+    .album-page .song-duration {
+        width: 48px;
+        font-size: 0.75rem;
     }
 }
