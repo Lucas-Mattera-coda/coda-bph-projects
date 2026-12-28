@@ -92,9 +92,16 @@ foreach ($topAlbums as $album) {
 
 $html =<<<HTML
 <main class="page-shell artist-page">
+
     <form action="search.php" method="GET" class="search-form">
-        <input type="search" name="query" placeholder="Rechercher un artiste, un album ou un morceau..." class="search-input">
+        <div class="search-control">
+            <input type="search" name="query" placeholder="Rechercher un artiste, un album ou un morceau..." class="search-input">
+            <button type="submit" class="search-button">
+                Rechercher
+            </button>
+        </div>
     </form>
+
 
     <section class="content-section">
     <h1 class="page-title">Top sorties</h1>

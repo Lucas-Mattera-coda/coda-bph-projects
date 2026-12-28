@@ -69,7 +69,7 @@ try {
 
 $foundArtist = "";
 if (count($searchArtist) === 0){
-    $foundArtist = ("Aucun artiste trouvé pour '$query'");
+    $foundArtist = ("Aucun artiste trouvé");
 } else foreach ($searchArtist as $artist) {
 
     $artistId = $artist["id"];
@@ -79,7 +79,7 @@ if (count($searchArtist) === 0){
 
 $foundAlbum = "";
 if(count($searchAlbum) === 0) {
-    $foundAlbum = ("Aucun album trouvé pour '$query'");
+    $foundAlbum = ("Aucun album trouvé");
 } else foreach ($searchAlbum as $album) {
 
     $albumId = $album["id"];
@@ -89,7 +89,7 @@ if(count($searchAlbum) === 0) {
 
 $foundSong = "";
 if (count($searchSong) === 0) {
-    $foundSong = ("Aucune musique trouvée pour '$query'");
+    $foundSong = ("Aucune musique trouvée");
 }else foreach ($searchSong as $index => $song) {
     $song["cover"] = $album["cover"];
     $foundSong .= renderSongRow($song, $index + 1);
@@ -101,27 +101,36 @@ $html =<<<HTML
         Accueil
     </a>
     <form action="search.php" method="GET" class="search-form">
-        <input type="search" name="query" placeholder="Rechercher un artiste, un album ou un morceau..." class="search-input">
+        <div class="search-control">
+            <input type="search" name="query" placeholder="Rechercher un artiste, un album ou un morceau..." class="search-input">
+            <button type="submit" class="search-button">
+                Rechercher
+            </button>
+        </div>
     </form>
 
     <section class="content-section">
-    <h1 class="page-title">Artistes trouvé</h1>
+    <h1 class="page-title">Résultat trouvé, pour "$query"</h1>
+    </section>
 
-    <ul class="album-grid">
+    <section class="content-section">
+    <h3 class="page-title">Artistes :</h3>
+
+    <ul class="artist-grid">
         $foundArtist
     </ul>
     </section>
 
     <section class="content-section">
-    <h1 class="page-title">Albums trouvé</h1>
+    <h3 class="page-title">Albums :</h3>
 
-    <ul class="artist-grid">
+    <ul class="album-grid">
         $foundAlbum
     </ul>
     </section>
 
     <section class="album-tracks">
-        <h1 class="page-title">Musique trouvée</h1>
+        <h3 class="page-title">Musiques :</h3>
         <table class="song-table">
             <tbody>
                 $foundSong

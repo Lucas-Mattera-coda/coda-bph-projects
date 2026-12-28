@@ -82,7 +82,6 @@ function renderSongRow(array $songData, int $position): string {
     HTML;
 }
 
-
 function renderAlbumCard(array $albumData, $albumLink): string {
     $name = htmlspecialchars($albumData["name"]);
     $cover = htmlspecialchars($albumData["cover"]);
