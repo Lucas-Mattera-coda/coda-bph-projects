@@ -17,9 +17,40 @@ try {
     handleError("Impossible de se connecter à la base de données.");
 }
 
+if (isset($_GET["registered"]) && $_GET["registered"] === "1") {
+    $registeredMessage = "Votre compte a été créé, vous pouvez vous connecter.";
+}
+
+$loginError = "";
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = $_POST["email"] ?? "";
     $password = $_POST["password"] ?? "";
+
+    $foundUser = [];
+    try {
+        $foundUser = $db->executeQuery(<<<SQL
+            SELECT *
+            FROM user
+            WHERE email = :email
+        SQL, [':email' => $email);
+
+    } catch (PDOException $e) {
+        handleError("Erreur lors de la vérification de l'adresse email");
+    }
+
+    if (!empty($foundUser)){
+        $passwordHash = $foundUser["password"];
+        $checkedPassword = password_verify($password, $passwordHash);
+
+        if ($checkedPassword === true){
+            //se connecter
+        } else {
+            $loginError = "Email ou mot de passe incorrect.";
+        }
+    } else {
+        $loginError = "Email ou mot de passe incorrect.";
+    }
 }
 
 $errorMessageHTML = "";

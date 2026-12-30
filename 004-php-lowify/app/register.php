@@ -66,7 +66,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 handleError("Erreur lors de la création du compte");
             }
 
-            header("Location: login.php");
+            header("Location: login.php?registered=1");
             exit;
 
         } else if (!empty($existingUser)) {
