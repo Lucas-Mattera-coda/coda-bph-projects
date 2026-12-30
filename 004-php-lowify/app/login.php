@@ -26,6 +26,7 @@ $loginError = "";
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = $_POST["email"] ?? "";
     $password = $_POST["password"] ?? "";
+    $checkedPassword = false;
 
     $foundUser = [];
     try {
@@ -33,21 +34,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             SELECT *
             FROM user
             WHERE email = :email
-        SQL, [':email' => $email);
+        SQL, [':email' => $email]);
 
     } catch (PDOException $e) {
         handleError("Erreur lors de la vérification de l'adresse email");
     }
 
     if (!empty($foundUser)){
-        $passwordHash = $foundUser["password"];
+        $passwordHash = $foundUser[0]["password"];
         $checkedPassword = password_verify($password, $passwordHash);
+    }
 
-        if ($checkedPassword === true){
-            //se connecter
-        } else {
-            $loginError = "Email ou mot de passe incorrect.";
-        }
+    if (!empty($foundUser) && $checkedPassword === true){
+        session_regenerate_id(true);
+        $_SESSION['user_id'] = $foundUser[0]["id"];
+        $_SESSION['user_email'] = $foundUser[0]["email"];
+        header("Location: index.php");
+        exit;
     } else {
         $loginError = "Email ou mot de passe incorrect.";
     }
