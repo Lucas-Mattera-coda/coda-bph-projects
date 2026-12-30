@@ -1049,3 +1049,209 @@ a:hover {
         padding: 28px 22px;
     }
 }
+
+
+/* ========================================
+   LOWIFY — PAGE D'INSCRIPTION
+   ======================================== */
+
+.auth-page {
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(139, 92, 246, 0.12),
+            transparent 55%
+        ),
+        var(--color-background);
+}
+
+.auth-card {
+    width: min(100%, 500px);
+    padding: 42px;
+    background: linear-gradient(
+        145deg,
+        #1a202b,
+        var(--color-surface)
+    );
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.4);
+}
+
+.register-title {
+    margin: 0 0 38px;
+    text-align: center;
+    font-size: 2.3rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.register-title span {
+    color: var(--color-primary);
+}
+
+.auth-title {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.auth-description {
+    margin: 10px 0 30px;
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.form-group input {
+    width: 100%;
+    height: 50px;
+    padding: 0 15px;
+    background: #0d1117;
+    border: 1px solid #303846;
+    border-radius: 10px;
+    color: var(--color-text);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.13);
+}
+
+.form-group input::placeholder {
+    color: #707987;
+}
+
+/* Conditions du mot de passe */
+
+.password-requirements {
+    padding: 17px 19px;
+    background: rgba(167, 139, 250, 0.055);
+    border: 1px solid rgba(167, 139, 250, 0.18);
+    border-radius: 12px;
+}
+
+.password-requirement {
+    margin: 0 0 12px;
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.password-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 0;
+    padding-left: 20px;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.password-list li::marker {
+    color: var(--color-primary);
+}
+
+/* Messages d'erreur */
+
+.register-error {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.register-error p {
+    margin: 0;
+    padding: 12px 14px;
+    background: rgba(239, 68, 68, 0.09);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 9px;
+    color: #ff7b86;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* Bouton d'inscription */
+
+.auth-button {
+    width: 100%;
+    height: 50px;
+    margin-top: 3px;
+    background: linear-gradient(
+        110deg,
+        #8b5cf6,
+        #a78bfa
+    );
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                filter 0.2s ease;
+}
+
+.auth-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 22px rgba(139, 92, 246, 0.3);
+    filter: brightness(1.1);
+}
+
+.auth-button:active {
+    transform: scale(0.98);
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 500px) {
+    .auth-page {
+        padding: 20px 12px;
+    }
+
+    .auth-card {
+        padding: 30px 22px;
+        border-radius: 18px;
+    }
+
+    .register-title {
+        margin-bottom: 30px;
+        font-size: 2rem;
+    }
+
+    .auth-title {
+        font-size: 1.55rem;
+    }
+
+    .password-requirements {
+        padding: 15px;
+    }
+}

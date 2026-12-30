@@ -65,23 +65,23 @@ function validatePassword(string $password): array{
     $passwordError = [];
 
     if ($passwordSize < 12){ //Vérifier que le mot de passe est d'au moins 12 caractères
-        $passwordError['verifMin12Caract'] = '❌ Le mot de passe doit contenir au moins 12 caractères';
+        $passwordError['verifMin12Caract'] = '❌ Votre mot de passe est trop court. Requis : 12 caractères minimum';
     }
 
     if (preg_match('/[A-Z]/', $password) !== 1){   //Vérifier que le mot de passe ne contient pas de majuscule
-        $passwordError['verifMaj'] = '❌ Le mot de passe doit contenir au moins une majuscule';
+        $passwordError['verifMaj'] = '❌ Votre mot de passe ne contient pas de majuscule. Requis : Au moins une majuscule';
     }
 
     if (preg_match('/[a-z]/', $password) !== 1){   //Vérifier que le mot de passe ne contient pas de minuscule
-        $passwordError['verifMin'] ='❌ Le mot de passe doit contenir au moins une minuscule';
+        $passwordError['verifMin'] ='❌ Votre mot de passe ne contient pas de minuscule. Requis : Au moins une minuscule';
     }
 
     if (preg_match('/[0-9]/', $password) !== 1){   //Vérifier que le mot de passe ne contient pas de chiffre
-        $passwordError['verifNum'] ='❌ Le mot de passe doit contenir au moins un chiffre';
+        $passwordError['verifNum'] ='❌ Votre mot de passe ne contient pas de chiffre. Requis : Au moins un chiffre';
     }
 
     if (preg_match('/[^a-zA-Z0-9]/', $password) !== 1){   //Vérifier que le mot de passe ne contient pas de caractères spéciaux
-        $passwordError['verifSpeCaract'] = '❌ Le mot de passe doit contenir au moins un caractère spécial';
+        $passwordError['verifSpeCaract'] = '❌ Votre mot de passe ne contient pas de caractères spéciaux. Requis : Au moins un caractère spécial';
     }
 
     return $passwordError;

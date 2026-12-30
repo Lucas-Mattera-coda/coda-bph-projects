@@ -1,3 +1,4 @@
+
 <?php
 
 require_once "inc/page.inc.php";
@@ -6,6 +7,7 @@ require_once "inc/utils.inc.php";
 require_once "inc/components.inc.php";
 
 $db = null;
+
 try {
     $db = new DatabaseManager(
         "mysql:host=mysql;dbname=lowify;charset=utf8mb4",
@@ -16,8 +18,9 @@ try {
     handleError("Impossible de se connecter à la base de données.");
 }
 
-//Message d'erreur pour les données invalides
-$errorMessage = "";
+// Messages d'erreur pour les données invalides
+$errorMessage = [];
+$passwordError = [];
 
 // Vérifier que le formulaire est envoyé et récupérer les informations
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -28,23 +31,29 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $checkEmail = filter_var($email, FILTER_VALIDATE_EMAIL);
 
     if ($checkEmail === false) {
-        $errorMessage = "L'adresse mail est invalide ou déjà utilisée.";
+        $errorMessage['invalidMail'] = "L'adresse mail est invalide ou déjà utilisée.";
+
     } else if ($password !== $passwordConfirmation) {
-        $errorMessage = "Les mots de passe ne correspondent pas.";
+        $errorMessage['invalidPassword'] = "Les mots de passe ne correspondent pas.";
+
     } else {
         $existingUser = [];
+        $passwordError = validatePassword($password);
 
-        try {
-            $existingUser = $db->executeQuery(<<<SQL
-                SELECT *
-                FROM user
-                WHERE email = :email
-            SQL, [':email' => $email]);
-        } catch (PDOException $e) {
-            handleError("Erreur lors de la vérification de l'adresse email");
+        if (empty($passwordError)) {
+            try {
+                $existingUser = $db->executeQuery(<<<SQL
+                    SELECT *
+                    FROM user
+                    WHERE email = :email
+                SQL, [':email' => $email]);
+
+            } catch (PDOException $e) {
+                handleError("Erreur lors de la vérification de l'adresse email");
+            }
         }
 
-        if (empty($existingUser)) {
+        if (empty($existingUser) && empty($passwordError)) {
             $hash = password_hash($password, PASSWORD_DEFAULT);
 
             try {
@@ -52,23 +61,36 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     INSERT INTO user (email, password)
                     VALUES (:email, :password)
                 SQL, [":email" => $email, ":password" => $hash]);
+
             } catch (PDOException $e) {
                 handleError("Erreur lors de la création du compte");
             }
 
             header("Location: login.php");
             exit;
-        } else {
-            $errorMessage = "l'adresse e-mail est invalide ou déjà utilisée.";
+
+        } else if (!empty($existingUser)) {
+            $errorMessage['invalidMail'] = "L'adresse mail est invalide ou déjà utilisée.";
         }
     }
 }
 
-if ($errorMessage !== "") {
-    $errorMessage = htmlspecialchars($errorMessage, ENT_QUOTES, "UTF-8");
+// Préparer les messages d'erreur pour l'affichage HTML
+$passwordErrorHTML = "";
+$errorMessageHTML = "";
+
+foreach ($passwordError as $key => $message) {
+    $messageForPassword = htmlspecialchars($message, ENT_QUOTES, "UTF-8");
+    $passwordErrorHTML .= '<p class="passwordError">' . $messageForPassword . '</p>';
 }
 
-$html =<<<HTML
+foreach ($errorMessage as $key => $message) {
+    $messageForError = htmlspecialchars($message, ENT_QUOTES, "UTF-8");
+    $errorMessageHTML .= '<p class="errorMessage">' . $messageForError . '</p>';
+}
+
+// Construire la page HTML
+$html = <<<HTML
 <main class="auth-page">
     <div class="auth-card">
         <h1 class="register-title">LOW<span>IFY</span></h1>
@@ -92,7 +114,24 @@ $html =<<<HTML
                 <input type="password" id="passwordConfirmation" name="passwordConfirmation" placeholder="Confirme ton mot de passe" required>
             </div>
 
-            <p class="error-message">$errorMessage</p>
+            <div class="password-requirements">
+                <h3 class="password-requirement">
+                    Ton mot de passe doit contenir :
+                </h3>
+
+                <ul class="password-list">
+                    <li>12 caractères minimum</li>
+                    <li>Une majuscule (ABC...)</li>
+                    <li>Une minuscule (abc...)</li>
+                    <li>Un chiffre (123...)</li>
+                    <li>Un caractère spécial (!@#...)</li>
+                </ul>
+            </div>
+
+            <div class="register-error">
+                $errorMessageHTML
+                $passwordErrorHTML
+            </div>
 
             <button type="submit" class="auth-button">S'inscrire</button>
         </form>
