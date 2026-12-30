@@ -1,5 +1,5 @@
-
 <?php
+session_start();
 
 require_once "inc/page.inc.php";
 require_once "inc/database.inc.php";
@@ -93,7 +93,7 @@ foreach ($errorMessage as $key => $message) {
 $html = <<<HTML
 <main class="auth-page">
     <div class="auth-card">
-        <h1 class="register-title">LOW<span>IFY</span></h1>
+        <h1 class="registerAndLogin-title">LOW<span>IFY</span></h1>
 
         <h2 class="auth-title">Créer un compte</h2>
         <p class="auth-description">Rejoins Lowify et profite de ta musique.</p>
@@ -128,7 +128,7 @@ $html = <<<HTML
                 </ul>
             </div>
 
-            <div class="register-error">
+            <div class="registerAndLogin-error">
                 $errorMessageHTML
                 $passwordErrorHTML
             </div>

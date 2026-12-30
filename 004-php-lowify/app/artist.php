@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 require_once "inc/page.inc.php";
 require_once "inc/database.inc.php";

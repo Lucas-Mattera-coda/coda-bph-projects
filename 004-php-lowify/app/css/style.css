@@ -1083,7 +1083,7 @@ a:hover {
     box-shadow: 0 20px 70px rgba(0, 0, 0, 0.4);
 }
 
-.register-title {
+.registerAndLogin-title {
     margin: 0 0 38px;
     text-align: center;
     font-size: 2.3rem;
@@ -1091,7 +1091,7 @@ a:hover {
     letter-spacing: 2px;
 }
 
-.register-title span {
+.registerAndLogin-title span {
     color: var(--color-primary);
 }
 
@@ -1181,13 +1181,13 @@ a:hover {
 
 /* Messages d'erreur */
 
-.register-error {
+.registerAndLogin-error {
     display: flex;
     flex-direction: column;
     gap: 9px;
 }
 
-.register-error p {
+.registerAndLogin-error p {
     margin: 0;
     padding: 12px 14px;
     background: rgba(239, 68, 68, 0.09);
@@ -1242,7 +1242,7 @@ a:hover {
         border-radius: 18px;
     }
 
-    .register-title {
+    .registerAndLogin-title {
         margin-bottom: 30px;
         font-size: 2rem;
     }
