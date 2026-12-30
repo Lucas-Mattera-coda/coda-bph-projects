@@ -66,6 +66,14 @@ $emailInput = htmlspecialchars($email, ENT_QUOTES, "UTF-8");
 $loginErrorHTML = htmlspecialchars($loginError, ENT_QUOTES, "UTF-8");
 $registeredMessageHTML = htmlspecialchars($registeredMessage, ENT_QUOTES, "UTF-8");
 
+$registeredMessageHTML = "";
+
+if (!empty($registeredMessage)) {
+    $message = htmlspecialchars($registeredMessage, ENT_QUOTES, "UTF-8");
+
+    $registeredMessageHTML = "<div class='registerAndLogin-message'>" . $message . "</div>";
+}
+
 $html = <<<HTML
 <main class="auth-page">
     <div class="auth-card">
@@ -74,9 +82,7 @@ $html = <<<HTML
         <h2 class="auth-title">Se connecter</h2>
         <p class="auth-description">Déjà un compte ? Connecte-toi et profite de ta musique.</p>
 
-        <div class="registerAndLogin-message">
-            $registeredMessageHTML
-        </div>
+        $registeredMessageHTML
 
         <form action="login.php" method="POST" class="auth-form">
             <div class="form-group">

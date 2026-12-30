@@ -138,6 +138,21 @@ function renderAlbumHeader(array $albumData, string $songsCount): string {
 }
 
 function renderNavigation(): string {
+    $logoutLink = "";
+    $emailHTML = "";
+    $loginLink = "";
+    $registerLink = "";
+
+
+    if (isset($_SESSION['user_id'])){
+        $email = htmlspecialchars($_SESSION['user_email'], ENT_QUOTES, "UTF-8");
+        $emailHTML = "<h3 class='usermail-display'>" . $email . "</h3>";
+        $logoutLink = "<a href='logout.php' class='logout-link'>Se déconnecter</a>";
+    } else {
+        $loginLink = "<a href='login.php' class='login-link'>Se connecter</a>";
+        $registerLink = "<a href='register.php' class='register-link'>S'enregistrer</a>";
+    }
+
     return <<<HTML
         <nav class="app-navbar">
             <a href="index.php" class="navbar-brand">
@@ -153,6 +168,12 @@ function renderNavigation(): string {
                     Artistes
                 </a>
             </div>
+
+            $logoutLink
+            $emailHTML
+
+            $loginLink
+            $registerLink
         </nav>
     HTML;
 }

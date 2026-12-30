@@ -76,7 +76,6 @@ foreach ($songs as $index => $song) {
 $songsCount = count($songs) . " morceaux";
 $albumHeader = renderAlbumHeader($album, $songsCount);
 
-
 $html =<<<HTML
 <main class="page-shell album-page">
 
