@@ -1255,3 +1255,14 @@ a:hover {
         padding: 15px;
     }
 }
+
+.registerAndLogin-message {
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    background-color: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    border-radius: 8px;
+    color: #C4B5FD;
+    font-size: 0.9rem;
+    text-align: center;
+}

@@ -17,11 +17,13 @@ try {
     handleError("Impossible de se connecter à la base de données.");
 }
 
+$loginError = "";
+$email = "";
+$registeredMessage = "";
+
 if (isset($_GET["registered"]) && $_GET["registered"] === "1") {
     $registeredMessage = "Votre compte a été créé, vous pouvez vous connecter.";
 }
-
-$loginError = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = $_POST["email"] ?? "";
@@ -56,7 +58,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-$errorMessageHTML = "";
+$emailInput = htmlspecialchars($email, ENT_QUOTES, "UTF-8");
+$loginErrorHTML = htmlspecialchars($loginError, ENT_QUOTES, "UTF-8");
+$registeredMessageHTML = htmlspecialchars($registeredMessage, ENT_QUOTES, "UTF-8");
 
 $html = <<<HTML
 <main class="auth-page">
@@ -66,10 +70,14 @@ $html = <<<HTML
         <h2 class="auth-title">Se connecter</h2>
         <p class="auth-description">Déjà un compte ? Connecte-toi et profite de ta musique.</p>
 
+        <div class="registerAndLogin-message">
+            $registeredMessageHTML
+        </div>
+
         <form action="login.php" method="POST" class="auth-form">
             <div class="form-group">
                 <label for="email">Adresse e-mail</label>
-                <input id="email" name="email" type="email" placeholder="exemple@email.com" required>
+                <input id="email" value="$emailInput" name="email" type="email" placeholder="exemple@email.com" required>
             </div>
 
             <div class="form-group">
@@ -78,7 +86,7 @@ $html = <<<HTML
             </div>
 
             <div class="registerAndLogin-error">
-                $errorMessageHTML
+                $loginErrorHTML
             </div>
 
             <button type="submit" class="auth-button">Se connecter</button>
