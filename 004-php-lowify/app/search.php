@@ -98,11 +98,24 @@ if(count($searchAlbum) === 0) {
     $foundAlbum .= renderSearchAlbumCard($album, $albumLink);
 }
 
+$likedSong = [];
+try {
+    $likedSong = $db->executeQuery(<<<SQL
+    SELECT song_id
+    FROM song_like
+    WHERE user_id = :user_id
+    SQL, ['user_id' => $_SESSION['user_id']]);
+} catch (PDOException $e) {
+    handleError("Une erreur est survenue lors de la récupération des titres likés");
+}
+$likedSongList = array_column($likedSong, "song_id");
+
 $foundSong = "";
 if (count($searchSong) === 0) {
     $foundSong = ("Aucune musique trouvée");
 }else foreach ($searchSong as $index => $song) {
-    $foundSong .= renderSearchSongRow($song, $index + 1);
+    $isLiked = in_array($song["song_id"], $likedSongList);
+    $foundSong .= renderSearchSongRow($song, $index + 1, $isLiked);
 }
 
 $queryDisplay = htmlspecialchars($query, ENT_QUOTES, "UTF-8");
