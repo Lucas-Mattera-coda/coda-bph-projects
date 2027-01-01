@@ -57,11 +57,38 @@ function renderArtistHeader(array $artistData): string {
 }
 
 
-function renderSongRow(array $songData, int $position): string {
+function renderSongRow(array $songData, int $position, bool $isLiked): string {
     $name = htmlspecialchars($songData["name"]);
     $cover = htmlspecialchars($songData["cover"]);
     $duration = formatDuration((int) $songData["duration"]);
     $note = (float) $songData["note"];
+    $songId = htmlspecialchars($songData["id"]);
+
+    if ($isLiked === true) {
+        $likeIconHTML = <<<HTML
+            <svg viewBox="0 0 24 24"
+                 width="22"
+                 height="22"
+                 fill="currentColor"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+            </svg>
+        HTML;
+        $likeLabel = htmlspecialchars("Ne plus aimer cette chanson");
+    } else {
+        $likeIconHTML = <<<HTML
+            <svg viewBox="0 0 24 24"
+                 width="22"
+                 height="22"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+            </svg>
+        HTML;
+        $likeLabel = htmlspecialchars("Aimer cette chanson");
+    }
 
     return <<<HTML
         <tr class="song-row">
@@ -78,6 +105,13 @@ function renderSongRow(array $songData, int $position): string {
 
             <td class="song-rating">★ $note</td>
             <td class="song-duration">$duration</td>
+
+            <td class="liked-song">
+            <form action="like_song.php" method="POST" class="auth-form">
+                <input type="hidden" name="song_id" value="$songId">
+                <button type="submit" class="like-button" aria-label="$likeLabel">$likeIconHTML</button>
+            </form>
+            </td>
         </tr>
     HTML;
 }

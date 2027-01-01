@@ -70,10 +70,24 @@ try {
     handleError("Impossible de lire les albums de l'artiste");
 }
 
+
+$likedSong = [];
+try {
+    $likedSong = $db->executeQuery(<<<SQL
+    SELECT song_id
+    FROM song_like
+    WHERE user_id = :user_id
+    SQL, ['user_id' => $_SESSION['user_id']]);
+} catch (PDOException $e) {
+    handleError("Une erreur est survenue lors de la récupération des titres likés");
+}
+$likedSongList = array_column($likedSong, "song_id");
+
 // génération du HTML des top titres
 $songList = "";
 foreach ($songs as $index => $song) {
-    $songList .= renderSongRow($song, $index + 1);
+    $isLiked = in_array($song["id"], $likedSongList);
+    $songList .= renderSongRow($song, $index + 1, $isLiked);
 }
 
 // génération du HTML des albums
