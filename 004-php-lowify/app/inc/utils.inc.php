@@ -86,3 +86,13 @@ function validatePassword(string $password): array{
 
     return $passwordError;
 }
+
+
+//modifier le format d'une durée (format des playlist, hh:mm:ss)
+function formatDuration(int $seconds): string
+{
+    $hours = intdiv($seconds, 3600);
+    $minutes = intdiv($seconds % 3600, 60);
+    $rest = $seconds % 60;
+    return sprintf('%02d:%02d:%02d', $hours, $minutes, $rest);
+}
