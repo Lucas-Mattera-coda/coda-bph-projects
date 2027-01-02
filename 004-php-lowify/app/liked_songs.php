@@ -21,7 +21,7 @@ try {
     handleError("Impossible de se connecter à la base de données.");
 }
 
-//Recherche de morceaux
+//Recherche de morceaux likés par l'utilisateur
 $likedSong = [];
 try {
     $likedSong = $db->executeQuery(<<<SQL

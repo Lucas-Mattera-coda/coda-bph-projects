@@ -21,6 +21,27 @@ try {
     handleError("Impossible de se connecter à la base de données.");
 }
 
+//Recherche des playlists de l'utilisateur
+$userPlaylist = [];
+try {
+    $userPlaylist = $db->executeQuery(<<<SQL
+    SELECT COUNT (playlist_song.song_id) AS song_count,
+        playlist.id,
+        playlist.name,
+        COALESCE(SUM(song.duration), 0) AS total_duration
+    FROM playlist
+    LEFT JOIN playlist_song
+    ON playlist_song.playlist_id = playlist.id
+    LEFT JOIN song
+    ON song.id = playlist_song.song_id
+    WHERE playlist.user_id = :user_id
+    GROUP BY playlist.id, playlist.name
+    SQL, ['user_id' => $_SESSION['user_id']]);
+} catch (PDOException $e) {
+    handleError("Erreur lors de la recherche de playlist");
+}
+
+
 
 $html =<<<HTML
 <main class="page-shell artist-page">
